@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FBF2EA" />
 <title>내가 만든 AI 직원 사무실 · 흰둥흰둥혜</title>
-<meta name="description" content="뮤즈가 가운데서 지시하고, 클로드와 피클 1~5가 각자 자리에서 일하는 AI 직원 오피스." />
-<meta property="og:title" content="내가 만든 AI 직원 사무실" />
-<meta property="og:description" content="가운데서 지시하는 뮤즈, 각자 일하는 직원들" />
+<meta name="description" content="크리스마스 사무실에서 치와와 직원 7명이 각자 책상에 앉아 일하는 AI 직원 오피스." />
+<meta property="og:title" content="내가 만든 AI 직원 사무실 · Christmas Edition" />
+<meta property="og:description" content="산타 모자 쓴 치와와 직원들이 크리스마스 사무실에서 일해요" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF2EA'/%3E%3Cpath d='M19 47c0-16 5-25 13-25s13 9 13 25c0 3-26 3-26 0z' fill='%23A78BEA'/%3E%3Ccircle cx='26' cy='34' r='2.6' fill='%232E2438'/%3E%3Ccircle cx='38' cy='34' r='2.6' fill='%232E2438'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -18,7 +18,7 @@
 
   <header class="hero">
     <div class="hero-top">
-      <p class="badge"><span class="badge-dot"></span>AI 직원 <b>7</b>명 · 오너 <b>1</b>명 · 사무실 <b>1</b>곳</p>
+      <p class="badge"><span class="badge-dot"></span>AI 직원 <b>7</b>명 · 오너 <b>1</b>명 · 사무실 <b>1</b>곳<span class="badge-xmas">🎄 Christmas Edition</span></p>
       <div class="hero-right">
         <button class="live-chip" id="liveChip" type="button" title="연동 상태 보기">
           <span class="live-dot"></span><span id="liveLabel">DEMO</span><span class="live-sub" id="liveSub">데모 모드</span>
@@ -28,14 +28,15 @@
     </div>
 
     <h1 class="title">내가 만든<br /><span class="title-line">AI 직원 사무실</span></h1>
-    <p class="sub">가운데서 지시하는 뮤즈, 각자 일하는 직원들</p>
+    <p class="sub">🎄 크리스마스 사무실에서 각자 책상에 앉아 일하는 치와와 직원들</p>
   </header>
 
   <div class="layout">
     <section class="stage-card" aria-label="AI 오피스">
       <div class="stage" id="stage">
         <svg id="office" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="크림빛 아이소메트릭 사무실. 가운데 뮤즈가 화이트보드 앞에 서 있고, 왼쪽 유리방에 클로드, 책상마다 피클 1~5가 일하고 있습니다."></svg>
+             aria-label="크리스마스 장식이 가득한 크림빛 아이소메트릭 사무실. 가운데 뮤즈, 왼쪽 유리방에 클로드, 책상마다 피클 1~5가 겨울 옷을 입고 앉아 일하고 있습니다. 창밖에는 눈이 내리고 트리와 요정 조명이 켜져 있습니다."></svg>
+        <div class="snow" id="snow" aria-hidden="true"></div>
         <div class="bubbles" id="bubbles" aria-hidden="true"></div>
         <div class="stage-glow" aria-hidden="true"></div>
       </div>
