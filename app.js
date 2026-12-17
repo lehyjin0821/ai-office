@@ -605,9 +605,9 @@ function eyeGroup(L, i) {
 
 function headSVG(L, i) {
   const hood = L.hat === 'hood'
-    ? `<ellipse cx="0" cy="-8" rx="46" ry="46" fill="${L.hatCol}"/>
-       <ellipse cx="0" cy="-8" rx="46" ry="46" fill="none" stroke="${mix(L.hatCol, '#000', 0.1)}" stroke-width="1.2" opacity=".5"/>
-       <path d="M -33 15 A 38 38 0 1 1 33 15" fill="none" stroke="#FFF8EE" stroke-width="6" stroke-linecap="round" opacity=".95"/>`
+    ? `<ellipse cx="0" cy="-10" rx="46" ry="45" fill="${L.hatCol}"/>
+       <ellipse cx="0" cy="-10" rx="46" ry="45" fill="none" stroke="${mix(L.hatCol, '#000', 0.1)}" stroke-width="1.2" opacity=".5"/>
+       <path d="M -36 6 C -44 -20 -33 -44 0 -45 C 33 -44 44 -20 36 6" fill="none" stroke="#FFF8EE" stroke-width="6" stroke-linecap="round" opacity=".96"/>`
     : '';
   const tongue = L.tongue
     ? `<g class="tongue"><path d="M -3.6 17.6 q 3.6 9.4 7.2 0 q -3.6 3.4 -7.2 0 Z" fill="#F98DA0"/>
