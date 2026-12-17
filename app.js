@@ -338,8 +338,8 @@ function mug(wx, wy, wz, color) {
 
 function papers(wx, wy, wz) {
   const a = P(wx, wy, wz);
-  const w = 10.5;
-  const d = 7;
+  const w = 8.4;
+  const d = 5.6;
   return `<g>
     ${poly([[wx, wy, wz], [wx + w, wy, wz], [wx + w, wy + d, wz], [wx, wy + d, wz]], '#FFFDF8', 'stroke="#E6D6C4" stroke-width=".6"')}
     ${poly([[wx + 0.6, wy + 0.6, wz + 0.7], [wx + w - 0.4, wy + 0.4, wz + 0.7], [wx + w - 0.4, wy + d - 0.4, wz + 0.7], [wx + 0.6, wy + d - 0.4, wz + 0.7]], '#FFFFFF', 'stroke="#EADCCB" stroke-width=".6"')}
@@ -748,7 +748,7 @@ function characterSVG(e, i) {
   const [bx, by] = P(e.seat.x, e.seat.y, 0);
   const L = e.look;
   const tagW = 27 + [...e.name].length * 10.6;
-  const tagY = -164 * s;
+  const tagY = -152 * s;
 
   return `<g class="employee" data-id="${e.id}" data-status="${e.status}"
       transform="translate(${f1(bx)},${f1(by)})" tabindex="0" role="button"
@@ -1057,7 +1057,7 @@ function renderBubbles() {
       const { x, y, s = 1 } = e.seat;
       const [bx, by] = P(x, y, 0);
       const left = (bx / VB.w) * 100;
-      const top = ((by - 190 * s) / VB.h) * 100;
+      const top = ((by - 180 * s) / VB.h) * 100;
       return `<div class="bubble" data-id="${e.id}" style="left:${left.toFixed(2)}%;top:${top.toFixed(2)}%">${e.lines[0]}</div>`;
     })
     .join('');
