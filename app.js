@@ -922,6 +922,17 @@ function buildScene() {
   early.push(giftBox(6, 95, 0, 15, PINE, '#FFF3E4'));
   early.push(giftBox(11, 97, 0, 12, BERRY, '#F2C14E'));
 
+  /* 앞쪽 선물 더미 + 작은 트리 (빈 바닥 채우기) */
+  const fpr = P(70, 93, 0);
+  early.push(`<ellipse cx="${f1(fpr[0])}" cy="${f1(fpr[1] + 8)}" rx="92" ry="38" fill="#EAF3E6" opacity=".85"/>`);
+  early.push(`<ellipse cx="${f1(fpr[0])}" cy="${f1(fpr[1] + 8)}" rx="92" ry="38" fill="none" stroke="#CBE3CE" stroke-width="1.3" stroke-dasharray="6 5"/>`);
+  early.push(giftBox(64, 92, 0, 21, BERRY, '#FFF3E4'));
+  early.push(giftBox(71, 95, 0, 16, PINE, '#F2C14E'));
+  early.push(giftBox(61, 96, 0, 13, GOLD, '#E2574C'));
+  early.push(giftBox(75, 90, 0, 12, '#FFF3E4', '#E2574C'));
+  early.push(christmasTree(80, 96, 96));
+  early.push(plant(52, 98, 1.1, true));
+
   /* ── 가구 + 캐릭터 (깊이 정렬) ── */
   early.push(glassRoom());
   // 유리방 가구
