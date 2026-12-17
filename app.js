@@ -579,7 +579,7 @@ function glassRoom() {
 const FUR = '#F9E6CA';
 const FUR_2 = '#EFD3AC';
 const EAR = '#F1D8B7';
-const MUZZLE = '#FFF9F0';
+const MUZZLE = '#FFFFFF';
 const INK = '#3E2B2C';
 const NOSE = '#4A3138';
 const PINK = '#F7AEB8';
@@ -605,9 +605,9 @@ function eyeGroup(L, i) {
 
 function headSVG(L, i) {
   const hood = L.hat === 'hood'
-    ? `<ellipse cx="0" cy="-4" rx="43" ry="45" fill="${L.hatCol}"/>
-       <ellipse cx="0" cy="-4" rx="34" ry="36" fill="none" stroke="#FFF6EA" stroke-width="8" opacity=".96"/>
-       <ellipse cx="0" cy="-4" rx="34" ry="36" fill="none" stroke="${mix(L.hatCol, '#000', 0.08)}" stroke-width="1" opacity=".5"/>`
+    ? `<ellipse cx="0" cy="-2" rx="47" ry="48" fill="${L.hatCol}"/>
+       <ellipse cx="0" cy="-2" rx="47" ry="48" fill="none" stroke="${mix(L.hatCol, '#000', 0.1)}" stroke-width="1.2" opacity=".5"/>
+       <ellipse cx="0" cy="-2" rx="37" ry="38.5" fill="none" stroke="#FFF8EE" stroke-width="5.4" opacity=".96"/>`
     : '';
   const tongue = L.tongue
     ? `<g class="tongue"><path d="M -3.6 17.6 q 3.6 9.4 7.2 0 q -3.6 3.4 -7.2 0 Z" fill="#F98DA0"/>
@@ -631,9 +631,10 @@ function headSVG(L, i) {
     <ellipse cx="12.4" cy="-13.6" rx="5.4" ry="2.5" fill="${FUR_2}" opacity=".5" transform="rotate(10 12.4 -13.6)"/>
     ${eyeGroup(L, i)}
     ${glasses}
-    <ellipse cx="0" cy="12" rx="19" ry="13.2" fill="${MUZZLE}" opacity=".55"/>
+    <ellipse cx="0" cy="12" rx="19" ry="13.2" fill="${MUZZLE}" opacity=".8"/>
     <ellipse cx="-5.4" cy="16.2" rx="7.4" ry="6.3" fill="${MUZZLE}"/>
     <ellipse cx="5.4" cy="16.2" rx="7.4" ry="6.3" fill="${MUZZLE}"/>
+    <path d="M -9 20.6 Q 0 22.4 9 20.6" fill="none" stroke="${FUR_2}" stroke-width="1.1" opacity=".55"/>
     <path d="M -4.0 9.2 Q 0 7.0 4.0 9.2 Q 2.9 13.4 0 14.4 Q -2.9 13.4 -4.0 9.2 Z" fill="${NOSE}"/>
     <ellipse cx="-1.2" cy="9.4" rx="1.5" ry="1" fill="#fff" opacity=".55"/>
     <path d="M 0 14.6 L 0 16.8" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>
@@ -728,8 +729,8 @@ function pawsOnDesk(e) {
   [-1, 1].forEach((side, idx) => {
     const a = P(cx + side * 6.4, y + 3.0, DESK_H + 0.4);
     const b = P(cx + side * 4.2, ky, DESK_H + 0.4);
-    s += `<path d="M ${f1(a[0])} ${f1(a[1])} L ${f1(b[0])} ${f1(b[1])}" stroke="${mix(L.outer, '#6B4A33', 0.22)}" stroke-width="6.4" stroke-linecap="round" opacity=".28" transform="translate(0,2.2)"/>`;
-    s += `<path d="M ${f1(a[0])} ${f1(a[1])} L ${f1(b[0])} ${f1(b[1])}" stroke="${L.outer}" stroke-width="6.2" stroke-linecap="round"/>`;
+    s += `<path d="M ${f1(a[0])} ${f1(a[1])} L ${f1(b[0])} ${f1(b[1])}" stroke="${mix(L.outer, '#6B4A33', 0.22)}" stroke-width="5.8" stroke-linecap="round" opacity=".26" transform="translate(0,2)"/>`;
+    s += `<path d="M ${f1(a[0])} ${f1(a[1])} L ${f1(b[0])} ${f1(b[1])}" stroke="${L.outer}" stroke-width="5.6" stroke-linecap="round"/>`;
     s += `<path d="M ${f1(a[0] + 1.4)} ${f1(a[1] - 0.6)} L ${f1(b[0] + 1.2)} ${f1(b[1] - 0.8)}" stroke="${mix(L.outer, '#ffffff', 0.26)}" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>`;
     s += `<g class="paw paw-${side < 0 ? 'l' : 'r'}" style="animation-delay:${(idx * 0.31).toFixed(2)}s">
       <ellipse cx="${f1(b[0])}" cy="${f1(b[1] - 0.4)}" rx="6.6" ry="4.6" fill="${mix(L.outer, '#ffffff', 0.3)}"/>
