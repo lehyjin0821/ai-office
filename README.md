@@ -1,0 +1,111 @@
+# 내가 만든 AI 직원 사무실 🏢
+
+뮤즈가 가운데서 지시하고, 클로드와 피클 1~5가 각자 자리에서 일하는
+**아이소메트릭 AI 오피스** 웹페이지입니다.
+
+- **라이브**: https://lehyjin0821.github.io/ai-office/
+- **저장소**: https://github.com/lehyjin0821/ai-office
+
+## 지금 화면에 있는 직원 (7명)
+
+| 직원 | 색 | 자리 | 역할 |
+| --- | --- | --- | --- |
+| 뮤즈 | 보라 | 중앙 화이트보드 앞 | 총괄 지시·업무 배분 |
+| 클로드 | 주황 | 왼쪽 유리방(1인실) | 기획·분석·문서 |
+| 피클 1 | 초록 | 여행 책상 | 여행·일정 |
+| 피클 2 | 초록 | 혜택 책상 | 체험단·혜택 |
+| 피클 3 | 초록 | 편집 책상 | 콘텐츠·SNS |
+| 피클 4 | 초록 | 쇼핑 책상 | 쇼핑·생활 |
+| 피클 5 | 초록 | 조용한 책상 | 가족·연락 |
+
+## 기능
+
+- 캐릭터를 클릭하면 오른쪽 패널에 **역할 · 현재 작업 · 진행률 · 최근 처리 내역**이 표시됩니다.
+- 눈 깜빡임, 숨쉬는 움직임, 모니터 불빛, 펜던트 조명, 말풍선 전환이 계속 돌아갑니다(데모 모드).
+- 상태 필터 **전체 / 일하는 중 / 대기 중** 으로 원하는 직원만 밝게 볼 수 있습니다.
+- 데모 모드에서는 11초마다 직원 상태가 조금씩 바뀌어 "살아 있는" 느낌을 줍니다.
+- 우측 상단 **⚙️ Firebase 연결** 버튼으로 현재 연동 상태와 연결 방법을 확인할 수 있습니다.
+
+## 파일 구성
+
+```
+index.html         화면 구조 + Firebase 안내 모달
+styles.css         크림·피치·라벤더 파스텔 테마, 반응형, 애니메이션
+app.js             아이소메트릭 SVG 오피스 렌더링 + 캐릭터/패널/데모 로직
+firebase-config.js Firebase 설정값 + Firestore 실시간 구독 훅
+.nojekyll          GitHub Pages 정적 파일 그대로 서빙
+```
+
+## Firebase 실시간 연동
+
+이미 Firebase 프로젝트(`white-hye-s-ai-company`)의 `firebaseConfig`가 `firebase-config.js`에 들어가 있습니다.
+Firestore에 `office_status` 컬렉션만 만들면 페이지가 자동으로 **LIVE** 로 바뀝니다.
+
+```
+1. console.firebase.google.com → white-hye-s-ai-company
+2. 빌드 → Firestore Database → 데이터베이스 만들기 (위치: asia-northeast3 서울)
+3. office_status 컬렉션에 아래 형태로 문서 추가
+```
+
+### 상태 배지가 알려 주는 것
+
+| 배지 | 뜻 |
+| --- | --- |
+| `DEMO · 데모 모드` | 설정값이 없거나 아직 연결 전 |
+| `DEMO · 연결 중…` | Firebase SDK 불러오는 중 |
+| `LIVE · 대기 중 · 데모 표시` | 연결은 됐지만 `office_status` 가 비어 있음 (7명 기본 상태 표시) |
+| `LIVE · 실시간 수신 중` | 문서를 받아 실제 상태를 표시 중 |
+| `OFFLINE · 데모 표시 중` | 권한·네트워크 오류 → 데모 상태 유지 |
+
+### Firestore 데이터 형태
+
+컬렉션 `office_status`, 문서 ID는 `muse`, `claude`, `pickle-1` ~ `pickle-5` 입니다.
+(`pickle1` 처럼 붙여 써도 인식합니다.)
+
+```json
+{
+  "status": "working",
+  "task": "히로시마 일정 점검",
+  "bubble": "3시에 다 같이 모여!",
+  "progress": 68,
+  "since": "12분째",
+  "updatedAt": "2026-12-17T05:20:00Z"
+}
+```
+
+- `status` : `working` | `idle` (필수)
+- `task` : 지금 하는 일 (패널에 표시)
+- `bubble` : 말풍선 한마디 (`speech` 라는 이름도 인식합니다)
+- `progress` : 0~100 (선택)
+- `since` : 예) `12분째` (선택)
+
+### 보안 규칙 (읽기 공개 · 쓰기는 인증된 사용자만)
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /office_status/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
+```
+
+Muse AI 쪽에서 위 형식으로 문서를 갱신하도록 연결하면 오피스가 실시간으로 따라 움직입니다.
+컬렉션이 비어 있거나 규칙·네트워크 오류가 나도 페이지는 7명 기본 데모 상태로 정상 동작합니다.
+
+## 로컬에서 보기
+
+정적 파일이라 별도 빌드가 필요 없습니다.
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 배포
+
+`main` 브랜치에 푸시하면 GitHub Pages가 자동으로 다시 빌드합니다.
+(저장소 Settings → Pages → Source: `main` / `/ (root)`)

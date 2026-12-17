@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FBF2EA" />
+<title>내가 만든 AI 직원 사무실 · 흰둥흰둥혜</title>
+<meta name="description" content="뮤즈가 가운데서 지시하고, 클로드와 피클 1~5가 각자 자리에서 일하는 AI 직원 오피스." />
+<meta property="og:title" content="내가 만든 AI 직원 사무실" />
+<meta property="og:description" content="가운데서 지시하는 뮤즈, 각자 일하는 직원들" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF2EA'/%3E%3Cpath d='M19 47c0-16 5-25 13-25s13 9 13 25c0 3-26 3-26 0z' fill='%23A78BEA'/%3E%3Ccircle cx='26' cy='34' r='2.6' fill='%232E2438'/%3E%3Ccircle cx='38' cy='34' r='2.6' fill='%232E2438'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-top">
+      <p class="badge"><span class="badge-dot"></span>AI 직원 <b>7</b>명 · 오너 <b>1</b>명 · 사무실 <b>1</b>곳</p>
+      <div class="hero-right">
+        <button class="live-chip" id="liveChip" type="button" title="연동 상태 보기">
+          <span class="live-dot"></span><span id="liveLabel">DEMO</span><span class="live-sub" id="liveSub">데모 모드</span>
+        </button>
+        <button class="ghost-btn" id="fbBtn" type="button">⚙️ Firebase 연결</button>
+      </div>
+    </div>
+
+    <h1 class="title">내가 만든<br /><span class="title-line">AI 직원 사무실</span></h1>
+    <p class="sub">가운데서 지시하는 뮤즈, 각자 일하는 직원들</p>
+  </header>
+
+  <div class="layout">
+    <section class="stage-card" aria-label="AI 오피스">
+      <div class="stage" id="stage">
+        <svg id="office" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="크림빛 아이소메트릭 사무실. 가운데 뮤즈가 화이트보드 앞에 서 있고, 왼쪽 유리방에 클로드, 책상마다 피클 1~5가 일하고 있습니다."></svg>
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="stage-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="stage-bar">
+        <div class="filters" id="filters" role="tablist" aria-label="직원 상태 필터">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt" id="cntAll">7</span></button>
+          <button class="filter" data-filter="working" role="tab" aria-selected="false">일하는 중 <span class="cnt" id="cntWorking">5</span></button>
+          <button class="filter" data-filter="idle" role="tab" aria-selected="false">대기 중 <span class="cnt" id="cntIdle">2</span></button>
+        </div>
+        <p class="hint">직원을 눌러 보세요 · <span id="syncText">방금 업데이트</span></p>
+      </div>
+
+      <div class="chips" id="chips" aria-label="직원 목록"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <footer class="foot">
+    <span>흰둥흰둥혜 · AI 오피스</span>
+    <span class="foot-dot">·</span>
+    <a href="https://github.com/lehyjin0821/ai-office" target="_blank" rel="noopener">GitHub 저장소</a>
+    <span class="foot-dot">·</span>
+    <a href="https://lehyjin0821.github.io/ai-office/" target="_blank" rel="noopener">라이브</a>
+  </footer>
+</div>
+
+<div class="modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden>
+  <div class="modal-card" role="document">
+    <button class="modal-close" id="fbClose" type="button" aria-label="닫기">✕</button>
+    <p class="modal-eyebrow">⚙️ Firebase 연결</p>
+    <h2 id="fbTitle">지금은 <b>데모 모드</b>로 움직이고 있어요</h2>
+    <p class="modal-desc">
+      화면 속 직원들은 <b>데모 데이터</b>로 스스로 상태를 바꾸며 움직입니다.
+      Firebase 프로젝트를 만들고 <code>firebase-config.js</code>에 설정값만 넣으면
+      <b>실제 작업 상태</b>를 Firestore에서 실시간으로 받아 표시합니다.
+      (데모 모드에서도 화면은 100% 동작합니다.)
+    </p>
+
+    <div class="state-box" id="fbStateBox">
+      <span class="state-dot"></span>
+      <div>
+        <b>현재: 데모 모드</b>
+        <small>firebase-config.js 의 설정값이 비어 있습니다</small>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><b>Firebase 프로젝트 만들기</b><span>console.firebase.google.com → 프로젝트 추가 (무료 Spark 요금제로 충분)</span></li>
+      <li><b>Firestore Database 만들기</b><span>빌드 → Firestore Database → 데이터베이스 만들기 → 위치 <i>asia-northeast3(서울)</i></span></li>
+      <li><b>웹 앱 추가 → 설정값 복사</b><span>프로젝트 설정 → 내 앱 → 웹 앱 추가 후 <code>firebaseConfig</code> 값 복사</span></li>
+      <li><b><code>firebase-config.js</code>에 붙여넣고 커밋</b><span>1~2분 뒤 이 페이지가 자동으로 <b>LIVE</b>로 바뀝니다</span></li>
+    </ol>
+
+    <p class="modal-sub">Firestore에 이렇게 쓰면 그대로 화면에 반영됩니다</p>
+<pre class="code">// 컬렉션: office_status
+// 문서 ID: muse, claude, pickle-1, pickle-2, pickle-3, pickle-4, pickle-5
+{
+  "status":    "working",          // working | idle
+  "task":      "히로시마 일정 점검",
+  "bubble":    "3시에 다 같이 모여!",
+  "progress":  68,                 // 0~100 (선택)
+  "since":     "12분째",           // (선택)
+  "updatedAt": "2026-12-17T05:20:00Z"
+}</pre>
+
+    <p class="modal-sub">Firestore 보안 규칙 (읽기 공개 · 쓰기는 본인만)</p>
+<pre class="code">rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /office_status/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</pre>
+
+    <p class="modal-note">Muse AI 쪽에서 위 형식으로 문서를 갱신하도록 연결하면 오피스가 실시간으로 따라 움직입니다.</p>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
