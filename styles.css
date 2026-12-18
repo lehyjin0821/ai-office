@@ -180,7 +180,7 @@ body {
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1344 / 756;
+  aspect-ratio: 542 / 485;
   border-radius: var(--r-mid);
   overflow: hidden;
   background: var(--stage-bg);
