@@ -60,7 +60,7 @@ const EMPLOYEES = [
   {
     id: 'pickle1', name: '피클 1(여행)', tag: '여행', color: '#8FB8E0', short: '피클1',
     role: '여행 · 일정', room: '가운데 뒤 책상',
-    badge: { x: 46.5, y: 45.2 },
+    badge: { x: 46.5, y: 44.6 },
     status: 'working',
     task: '시드니 대한항공 비즈니스 패키지 비교 완료 · 일정·숙소 결정 대기',
     progress: 100, since: '방금 완료',
@@ -81,7 +81,7 @@ const EMPLOYEES = [
   {
     id: 'pickle2', name: '피클 2(혜택)', tag: '혜택', color: '#8FD9B6', short: '피클2',
     role: '체험단 · 쿠폰 · 앱테크 등 혜택', room: '앞 왼쪽 책상',
-    badge: { x: 40.0, y: 54.6 },
+    badge: { x: 40.0, y: 55.0 },
     status: 'working',
     task: 'SKT 선택약정 12개월 · 미쏘 쿠폰 · 네이버쇼핑 알림',
     progress: 75, since: '진행 중',

@@ -260,6 +260,7 @@ body {
 @container (max-width: 520px) {
   .badge .b-full { display: none; }
   .badge .b-short { display: inline; }
+  .badge { padding: 0.3em 0.6em 0.3em 0.5em; gap: 0.36em; }
 }
 
 /* ── 필터 · 안내 ──────────────────────────── */
