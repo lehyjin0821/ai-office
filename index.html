@@ -1,44 +1,40 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#FBF2EA" />
-<title>내가 만든 AI 직원 사무실 · 흰둥흰둥혜</title>
-<meta name="description" content="크리스마스 사무실에서 치와와 직원 7명이 각자 책상에 앉아 일하는 AI 직원 오피스." />
-<meta property="og:title" content="내가 만든 AI 직원 사무실 · Christmas Edition" />
-<meta property="og:description" content="산타 모자 쓴 치와와 직원들이 크리스마스 사무실에서 일해요" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF2EA'/%3E%3Cpath d='M19 47c0-16 5-25 13-25s13 9 13 25c0 3-26 3-26 0z' fill='%23A78BEA'/%3E%3Ccircle cx='26' cy='34' r='2.6' fill='%232E2438'/%3E%3Ccircle cx='38' cy='34' r='2.6' fill='%232E2438'/%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<meta name="theme-color" content="#F7F4F0" />
+<title>AI 직원 사무실</title>
+<meta name="description" content="치와와 직원 7명이 일하는 아이소메트릭 AI 오피스. 직원을 누르면 지금 하는 일과 진행률을 볼 수 있습니다." />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="page">
 
-  <header class="hero">
-    <div class="hero-top">
-      <p class="badge"><span class="badge-dot"></span>AI 직원 <b>7</b>명 · 오너 <b>1</b>명 · 사무실 <b>1</b>곳<span class="badge-xmas">🎄 Christmas Edition</span></p>
-      <div class="hero-right">
-        <button class="live-chip" id="liveChip" type="button" title="연동 상태 보기">
-          <span class="live-dot"></span><span id="liveLabel">DEMO</span><span class="live-sub" id="liveSub">데모 모드</span>
-        </button>
-        <button class="ghost-btn" id="fbBtn" type="button">⚙️ Firebase 연결</button>
-      </div>
+  <header class="top">
+    <div class="top-txt">
+      <h1>AI 직원 사무실</h1>
+      <p class="sub">치와와 직원 <b>7</b>명 · <span id="syncText">방금 업데이트</span></p>
     </div>
-
-    <h1 class="title">내가 만든<br /><span class="title-line">AI 직원 사무실</span></h1>
-    <p class="sub">🎄 크리스마스 사무실에서 각자 책상에 앉아 일하는 치와와 직원들</p>
+    <div class="top-act">
+      <button class="live-chip" id="liveChip" type="button" title="연동 상태 보기">
+        <span class="live-dot"></span><span id="liveLabel">DEMO</span><span class="live-sub" id="liveSub">데모 모드</span>
+      </button>
+      <button class="ghost-btn" id="fbBtn" type="button">Firebase 연결</button>
+    </div>
   </header>
 
   <div class="layout">
-    <section class="stage-card" aria-label="AI 오피스">
+    <section class="card" aria-label="AI 오피스 평면도">
+      <div class="card-head">
+        <h2>전체 평면도</h2>
+        <p class="card-hint">직원을 누르면 상세</p>
+      </div>
+
       <div class="stage" id="stage">
-        <svg id="office" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="크리스마스 장식이 가득한 크림빛 아이소메트릭 사무실. 가운데 뮤즈, 왼쪽 유리방에 클로드, 책상마다 피클 1~5가 겨울 옷을 입고 앉아 일하고 있습니다. 창밖에는 눈이 내리고 트리와 요정 조명이 켜져 있습니다."></svg>
-        <div class="snow" id="snow" aria-hidden="true"></div>
-        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
-        <div class="stage-glow" aria-hidden="true"></div>
+        <img class="stage-img" id="planImg" src="office-diorama.png"
+             alt="아이소메트릭 사무실. 왼쪽 유리방에 클로드, 화이트보드 앞에 뮤즈, 가운데와 앞쪽 책상에 피클 1~4, 오른쪽 보라 소파에 피클 5가 앉아 일하고 있습니다." />
+        <div class="badges" id="badges" role="group" aria-label="직원 선택"></div>
       </div>
 
       <div class="stage-bar">
@@ -47,34 +43,43 @@
           <button class="filter" data-filter="working" role="tab" aria-selected="false">일하는 중 <span class="cnt" id="cntWorking">5</span></button>
           <button class="filter" data-filter="idle" role="tab" aria-selected="false">대기 중 <span class="cnt" id="cntIdle">2</span></button>
         </div>
-        <p class="hint">직원을 눌러 보세요 · <span id="syncText">방금 업데이트</span></p>
+        <p class="hint" id="stageHint">평면도 위 이름을 눌러도 열려요</p>
       </div>
 
       <div class="chips" id="chips" aria-label="직원 목록"></div>
     </section>
 
-    <aside class="panel" id="panel" aria-live="polite"></aside>
+    <aside class="panel-wrap">
+      <div class="panel" id="panel" aria-live="polite"></div>
+      <div class="panel-prompts" id="panelPrompts">
+        <a class="p-btn-link" data-prompt-for="muse" href="prompt:AI 오피스 뮤즈(영상편집)한테 일 시킬게">뮤즈(영상편집)한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="claude" href="prompt:AI 오피스 클로드한테 일 시킬게" hidden>클로드한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="pickle1" href="prompt:AI 오피스 피클 1(여행)한테 일 시킬게" hidden>피클 1(여행)한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="pickle2" href="prompt:AI 오피스 피클 2(혜택)한테 일 시킬게" hidden>피클 2(혜택)한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="pickle3" href="prompt:AI 오피스 피클 3(콘텐츠)한테 일 시킬게" hidden>피클 3(콘텐츠)한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="pickle4" href="prompt:AI 오피스 피클 4(쇼핑)한테 일 시킬게" hidden>피클 4(쇼핑)한테 직접 일 시키기</a>
+        <a class="p-btn-link" data-prompt-for="pickle5" href="prompt:AI 오피스 피클 5(가족)한테 일 시킬게" hidden>피클 5(가족)한테 직접 일 시키기</a>
+      </div>
+    </aside>
   </div>
 
   <footer class="foot">
     <span>흰둥흰둥혜 · AI 오피스</span>
     <span class="foot-dot">·</span>
-    <a href="https://github.com/lehyjin0821/ai-office" target="_blank" rel="noopener">GitHub 저장소</a>
-    <span class="foot-dot">·</span>
-    <a href="https://lehyjin0821.github.io/ai-office/" target="_blank" rel="noopener">라이브</a>
+    <a href="prompt:AI 오피스 직원 역할이나 지금 하는 일 상태를 바꿔 줘">피클에게 역할·상태 바꾸기 요청</a>
   </footer>
 </div>
 
 <div class="modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden>
   <div class="modal-card" role="document">
     <button class="modal-close" id="fbClose" type="button" aria-label="닫기">✕</button>
-    <p class="modal-eyebrow">⚙️ Firebase 연결</p>
+    <p class="modal-eyebrow">Firebase 연결</p>
     <h2 id="fbTitle">지금은 <b>데모 모드</b>로 움직이고 있어요</h2>
     <p class="modal-desc">
-      화면 속 직원들은 <b>데모 데이터</b>로 스스로 상태를 바꾸며 움직입니다.
+      화면 속 직원들은 <b>데모 데이터</b>로 상태를 바꾸며 움직입니다.
       Firebase 프로젝트를 만들고 <code>firebase-config.js</code>에 설정값만 넣으면
       <b>실제 작업 상태</b>를 Firestore에서 실시간으로 받아 표시합니다.
-      (데모 모드에서도 화면은 100% 동작합니다.)
+      (데모 모드에서도 화면은 그대로 동작합니다.)
     </p>
 
     <div class="state-box" id="fbStateBox">
