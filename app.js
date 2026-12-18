@@ -11,13 +11,15 @@ import { isFirebaseConfigured, connectOfficeStatus } from './firebase-config.js'
 /* ────────────────────────────────────────────────
    1. 직원 데이터
    badge.x / badge.y : 평면도 위 배지 위치 (%)
-     - x 는 치와와 머리 가운데, y 는 배지 아랫변이 닿는 머리 위 여백
+     - x 는 치와와 머리 가운데, y 는 배지 아랫변이 놓이는 지점(귀 끝 바로 위)
+     - 이미지(1344×756)의 % 좌표라서 화면 폭이 달라져도 같은 자리에 놓입니다.
+   short : 좁은 화면(스테이지 520px 이하)에서 쓰는 짧은 이름
    ──────────────────────────────────────────────── */
 const EMPLOYEES = [
   {
-    id: 'muse', name: '뮤즈(영상편집)', tag: '영상편집', color: '#B69BEF',
+    id: 'muse', name: '뮤즈(영상편집)', tag: '영상편집', color: '#B69BEF', short: '뮤즈',
     role: '영상 편집 · 컷/자막/릴스', room: '화이트보드 앞 스튜디오',
-    badge: { x: 48.9, y: 26.5 },
+    badge: { x: 49.2, y: 27.2 },
     status: 'idle',
     task: '영상 편집 역할 배정 완료 · 시댁 릴스·편집 지시 대기',
     progress: 0, since: '대기 중',
@@ -35,9 +37,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'claude', name: '클로드', tag: '기획', color: '#F5A05C',
+    id: 'claude', name: '클로드', tag: '기획', color: '#F5A05C', short: '클로드',
     role: '기획 · 분석 · 문서', room: '왼쪽 유리방 · 1인실',
-    badge: { x: 29.0, y: 38.1 },
+    badge: { x: 28.7, y: 38.4 },
     status: 'working',
     task: '히로시마 3박 4일 일정표 · 연말정산 정리',
     progress: 90, since: '진행 중',
@@ -56,9 +58,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'pickle1', name: '피클 1(여행)', tag: '여행', color: '#8FB8E0',
+    id: 'pickle1', name: '피클 1(여행)', tag: '여행', color: '#8FB8E0', short: '피클1',
     role: '여행 · 일정', room: '가운데 뒤 책상',
-    badge: { x: 48.3, y: 44.4 },
+    badge: { x: 46.5, y: 45.2 },
     status: 'working',
     task: '시드니 대한항공 비즈니스 패키지 비교 완료 · 일정·숙소 결정 대기',
     progress: 100, since: '방금 완료',
@@ -77,9 +79,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'pickle2', name: '피클 2(혜택)', tag: '혜택', color: '#8FD9B6',
+    id: 'pickle2', name: '피클 2(혜택)', tag: '혜택', color: '#8FD9B6', short: '피클2',
     role: '체험단 · 쿠폰 · 앱테크 등 혜택', room: '앞 왼쪽 책상',
-    badge: { x: 40.9, y: 56.6 },
+    badge: { x: 40.0, y: 54.6 },
     status: 'working',
     task: 'SKT 선택약정 12개월 · 미쏘 쿠폰 · 네이버쇼핑 알림',
     progress: 75, since: '진행 중',
@@ -98,9 +100,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'pickle3', name: '피클 3(콘텐츠)', tag: '콘텐츠', color: '#F3DCA8',
+    id: 'pickle3', name: '피클 3(콘텐츠)', tag: '콘텐츠', color: '#F3DCA8', short: '피클3',
     role: '유튜브 · 인스타 · 콘텐츠', room: '중앙 오른쪽 책상',
-    badge: { x: 61.6, y: 53.2 },
+    badge: { x: 61.6, y: 52.0 },
     status: 'working',
     task: '인스타 호주🦘 저장글 정리 (잔여 28건) · 대마도 쇼츠',
     progress: 85, since: '2시간마다',
@@ -119,9 +121,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'pickle4', name: '피클 4(쇼핑)', tag: '쇼핑', color: '#F7BFA8',
+    id: 'pickle4', name: '피클 4(쇼핑)', tag: '쇼핑', color: '#F7BFA8', short: '피클4',
     role: '쇼핑 · 최저가 · 배송', room: '맨 앞 아래 책상',
-    badge: { x: 55.2, y: 66.4 },
+    badge: { x: 55.4, y: 66.5 },
     status: 'idle',
     task: '쿠팡 지엔홈 유리창시트지 리뷰 소감 대기',
     progress: 50, since: '대기 중',
@@ -139,9 +141,9 @@ const EMPLOYEES = [
     },
   },
   {
-    id: 'pickle5', name: '피클 5(가족)', tag: '가족', color: '#C3B2E6',
+    id: 'pickle5', name: '피클 5(가족)', tag: '가족', color: '#C3B2E6', short: '피클5',
     role: '가족 · 전화 · 기념일', room: '오른쪽 보라 소파',
-    badge: { x: 72.5, y: 41.5 },
+    badge: { x: 73.8, y: 39.6 },
     status: 'working',
     task: '부모님 시드니 여행 일정 대기 · 20:30 아빠 안부 전화 예정',
     progress: 80, since: '오늘 20:30',
@@ -194,7 +196,7 @@ function renderBadges() {
         style="--x:${p.badge.x}%;--y:${p.badge.y}%"
         aria-pressed="${p.id === state.selected}"
         aria-label="${p.name} · ${p.role} · ${STATUS_LABEL[p.status]}">
-        <span class="dot" aria-hidden="true"></span><span class="b-name">${p.name}</span>
+        <span class="dot" aria-hidden="true"></span><span class="b-full">${p.name}</span><span class="b-short">${p.short || p.name}</span>
       </button>`
     )
     .join('');

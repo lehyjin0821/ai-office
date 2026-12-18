@@ -61,6 +61,25 @@ body {
   font-weight: 800;
   letter-spacing: -0.035em;
   color: #1F1B19;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.edition {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 9px;
+  border-radius: 999px;
+  background: #EFF6F1;
+  border: 1px solid rgba(47, 122, 87, 0.16);
+  color: #2C6B4E;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .sub {
@@ -204,7 +223,7 @@ body {
   color: #2A2523;
   font: inherit;
   font-size: 11.5px;
-  font-size: clamp(8.6px, 1.16cqw, 12.5px);
+  font-size: clamp(8.4px, 1.22cqw, 13px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -235,6 +254,13 @@ body {
 }
 .badge.is-dim { opacity: 0.32; }
 .badge:focus-visible { outline: 2px solid var(--dark); outline-offset: 3px; }
+
+/* 좁은 화면에서는 짧은 이름으로 바꿔 배지끼리 겹치지 않게 합니다 */
+.b-short { display: none; }
+@container (max-width: 520px) {
+  .badge .b-full { display: none; }
+  .badge .b-short { display: inline; }
+}
 
 /* ── 필터 · 안내 ──────────────────────────── */
 .stage-bar {
