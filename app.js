@@ -19,7 +19,7 @@ const EMPLOYEES = [
   {
     id: 'muse', name: '뮤즈(영상편집)', tag: '영상편집', color: '#B69BEF', short: '뮤즈',
     role: '영상 편집 · 컷/자막/릴스', room: '화이트보드 앞 스튜디오',
-    badge: { x: 49.2, y: 27.2 },
+    badge: { x: 49.2, y: 26.2 },
     status: 'idle',
     task: '영상 편집 역할 배정 완료 · 시댁 릴스·편집 지시 대기',
     progress: 0, since: '대기 중',
@@ -123,7 +123,7 @@ const EMPLOYEES = [
   {
     id: 'pickle4', name: '피클 4(쇼핑)', tag: '쇼핑', color: '#F7BFA8', short: '피클4',
     role: '쇼핑 · 최저가 · 배송', room: '맨 앞 아래 책상',
-    badge: { x: 55.4, y: 66.5 },
+    badge: { x: 55.4, y: 64.8 },
     status: 'idle',
     task: '쿠팡 지엔홈 유리창시트지 리뷰 소감 대기',
     progress: 50, since: '대기 중',
